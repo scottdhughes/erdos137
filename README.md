@@ -361,9 +361,12 @@ axiom report from `Erdos137/AxiomAudit.lean`.
 
 The finiteness under abc is a **known** consequence of the Granville–Langevin radical lower bound
 (Langevin; A. Granville, [*ABC allows us to count squarefrees*](https://doi.org/10.1155/S1073792898000592),
-IMRN 1998), discussed by T. N. Shorey and R. Tijdeman,
+IMRN 1998), made explicit by T. N. Shorey and R. Tijdeman,
 [*Arithmetic properties of blocks of consecutive integers*](https://arxiv.org/abs/1612.05438)
-(2016, §8.1), with sharper power-free-part bounds due to B. M. M. de Weger and C. E. van de
+(in *From Arithmetic to Zeta-Functions*, Springer, 2016, pp. 455–471): their Theorem 8.1(b) gives,
+under abc, `rad(∏_{i=0}^{k-1}(n+i)) ≫_{ε,k} n^{k-1-ε}`, which for `k ≥ 3` contradicts the
+`rad ≤ N^{1/2}` forced by powerfulness — the abc-conditional, per-fixed-`k` finiteness for #137. Sharper
+power-free-part bounds are due to B. M. M. de Weger and C. E. van de
 Woestijne, *On the power-free parts of consecutive integers*, Acta Arith. 90 (1999), 387–395. The
 problem is treated in T. Tao, *Products of consecutive integers with unusual anatomy*,
 [arXiv:2603.27990](https://arxiv.org/abs/2603.27990) (2026), which records that #137 is open. The
