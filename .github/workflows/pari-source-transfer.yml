@@ -1,0 +1,29 @@
+name: Temporary PARI source transfer
+
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/pari-source-transfer.yml"
+      - "TEMP_PARISOURCE_TRIGGER.md"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  transfer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Download official PARI source
+        run: |
+          set -euo pipefail
+          curl -L --fail --retry 5 \
+            'https://pari.math.u-bordeaux.fr/pub/pari/unix/pari-2.17.4.tar.gz' \
+            -o pari-2.17.4.tar.gz
+          sha256sum pari-2.17.4.tar.gz
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pari-source
+          path: pari-2.17.4.tar.gz
+          retention-days: 1
