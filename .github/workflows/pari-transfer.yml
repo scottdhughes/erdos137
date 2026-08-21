@@ -1,0 +1,30 @@
+name: Temporary PARI binary transfer
+
+on:
+  push:
+    paths:
+      - ".github/workflows/pari-transfer.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  transfer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Download official Debian PARI library
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -L --fail --retry 5 \
+            'https://files.catbox.moe/4p98al.deb' \
+            -o libpari-gmp-tls9_2.17.4-1_amd64.deb
+          echo 'f61ddb67da10fa17bab8b6b0cb07687ac4e9b5306b67abdb305b73ea09ddecae  libpari-gmp-tls9_2.17.4-1_amd64.deb' | sha256sum -c -
+          stat -c '%s bytes' libpari-gmp-tls9_2.17.4-1_amd64.deb
+      - uses: actions/upload-artifact@v4
+        with:
+          name: libpari-debian
+          path: libpari-gmp-tls9_2.17.4-1_amd64.deb
+          retention-days: 1
