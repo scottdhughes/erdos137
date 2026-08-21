@@ -4,6 +4,11 @@ on:
   push:
     paths:
       - ".github/workflows/pari-transfer.yml"
+      - "TEMP_PARIBINARY_TRANSFER.md"
+  pull_request:
+    paths:
+      - ".github/workflows/pari-transfer.yml"
+      - "TEMP_PARIBINARY_TRANSFER.md"
   workflow_dispatch:
 
 permissions:
